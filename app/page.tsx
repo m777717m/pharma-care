@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { createClient } from '@/lib/supabase/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -25,14 +26,33 @@ export default async function HomePage() {
     <>
       <Header />
 
-      <section className="bg-gradient-to-b from-primary-100 to-primary-50 py-20 text-center">
-        <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-3xl md:text-5xl font-black text-primary-900 mb-4">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-primary-100 via-primary-50 to-slate-50">
+        {/* زخارف خلفية ناعمة */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-primary-300/30 blur-3xl" />
+
+        <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col items-center text-center">
+          <Image
+            src="/logo.png"
+            alt="تجمع الجوف الصحي"
+            width={220}
+            height={198}
+            className="h-28 md:h-36 w-auto mb-8 drop-shadow-sm"
+            priority
+          />
+          <span className="section-badge">قسم الرعاية الصيدلانية — تجمع الجوف الصحي</span>
+          <h1 className="text-3xl md:text-5xl font-black text-primary-950 mb-5 leading-tight">
             الرعاية الصيدلانية
           </h1>
-          <p className="text-primary-700 text-lg">
-            محتوى تعليمي وتثقيفي موثوق حول استخدام الأدوية بأمان، وخدمات الرعاية الصيدلانية المقدمة لمرضانا ومجتمعنا.
+          <p className="max-w-2xl text-primary-700 text-lg md:text-xl leading-relaxed">
+            محتوى تعليمي وتثقيفي موثوق حول الاستخدام الأمثل والآمن للأدوية،
+            وخدمات صيدلانية متكاملة تخدم الممارسين الصحيين والمجتمع.
           </p>
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
+            <a href="#videos" className="btn-primary">استعرض المحتوى التعليمي</a>
+            <a href="#contact" className="btn-outline bg-white/60">تواصل معنا</a>
+          </div>
         </div>
       </section>
 

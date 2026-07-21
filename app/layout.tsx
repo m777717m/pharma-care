@@ -9,8 +9,10 @@ const tajawal = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: 'الرعاية الصيدلانية',
-  description: 'موقع قسم الرعاية الصيدلانية - محتوى تثقيفي وتعليمي وخدمات صيدلانية',
+  title: 'الرعاية الصيدلانية | تجمع الجوف الصحي',
+  description:
+    'قسم الرعاية الصيدلانية بتجمع الجوف الصحي - محتوى تعليمي وتثقيفي موثوق حول الاستخدام الآمن للأدوية وخدمات صيدلانية متكاملة',
+  icons: { icon: '/logo.png' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

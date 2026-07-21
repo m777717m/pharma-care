@@ -8,12 +8,16 @@ type Video = {
 
 export default function VideoSection({ videos }: { videos: Video[] }) {
   return (
-    <section id="videos" className="max-w-6xl mx-auto px-4 py-16">
+    <section id="videos" className="max-w-6xl mx-auto px-4 py-20">
+      <span className="section-badge">🎬 محتوى مرئي</span>
       <h2 className="section-title">الفيديوهات التعليمية</h2>
-      <p className="section-subtitle">مقاطع فيديو مختارة حول الرعاية الصيدلانية واستخدام الأدوية بأمان</p>
+      <p className="section-subtitle">مقاطع مختارة حول الرعاية الصيدلانية والاستخدام الآمن للأدوية</p>
 
       {videos.length === 0 ? (
-        <p className="text-gray-500">لا توجد فيديوهات مضافة حالياً.</p>
+        <div className="card p-10 text-center text-primary-400">
+          <p className="text-4xl mb-3">🎥</p>
+          <p>سيتم إضافة الفيديوهات التعليمية قريباً</p>
+        </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {videos.map((v) => (
@@ -30,16 +34,18 @@ export default function VideoSection({ videos }: { videos: Video[] }) {
                   <img
                     src={v.thumbnail_url}
                     alt={v.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 )}
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-12 h-12 rounded-full bg-black/60 text-white flex items-center justify-center">▶</span>
+                <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-primary-950/40 to-transparent">
+                  <span className="w-14 h-14 rounded-full bg-white/90 text-primary-600 flex items-center justify-center text-xl shadow-lift group-hover:scale-110 transition-transform">
+                    ▶
+                  </span>
                 </span>
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-primary-800 mb-1">{v.title}</h3>
-                {v.description && <p className="text-sm text-gray-600 line-clamp-2">{v.description}</p>}
+              <div className="p-5">
+                <h3 className="font-bold text-primary-900 mb-1.5 group-hover:text-primary-600 transition-colors">{v.title}</h3>
+                {v.description && <p className="text-sm text-slate-500 line-clamp-2 leading-relaxed">{v.description}</p>}
               </div>
             </a>
           ))}
