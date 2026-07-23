@@ -1,3 +1,5 @@
+import HorizontalScroller from './HorizontalScroller';
+
 type Video = {
   id: string;
   youtube_id: string;
@@ -19,14 +21,14 @@ export default function VideoSection({ videos }: { videos: Video[] }) {
           <p>سيتم إضافة الفيديوهات التعليمية قريباً</p>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <HorizontalScroller>
           {videos.map((v) => (
             <a
               key={v.id}
               href={`https://www.youtube.com/watch?v=${v.youtube_id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="card overflow-hidden group"
+              className="card overflow-hidden group scroll-card"
             >
               <div className="relative aspect-video bg-primary-100">
                 {v.thumbnail_url && (
@@ -38,18 +40,22 @@ export default function VideoSection({ videos }: { videos: Video[] }) {
                   />
                 )}
                 <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-primary-950/40 to-transparent">
-                  <span className="w-14 h-14 rounded-full bg-white/90 text-primary-600 flex items-center justify-center text-xl shadow-lift group-hover:scale-110 transition-transform">
+                  <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-white/90 text-primary-600 flex items-center justify-center text-sm shadow-lift group-hover:scale-110 transition-transform">
                     ▶
                   </span>
                 </span>
               </div>
-              <div className="p-5">
-                <h3 className="font-bold text-primary-900 mb-1.5 group-hover:text-primary-600 transition-colors">{v.title}</h3>
-                {v.description && <p className="text-sm text-slate-500 line-clamp-2 leading-relaxed">{v.description}</p>}
+              <div className="p-3">
+                <h3 className="font-bold text-primary-900 text-sm leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors">
+                  {v.title}
+                </h3>
+                {v.description && (
+                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mt-1.5">{v.description}</p>
+                )}
               </div>
             </a>
           ))}
-        </div>
+        </HorizontalScroller>
       )}
     </section>
   );

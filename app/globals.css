@@ -34,6 +34,32 @@ body {
   @apply inline-flex items-center gap-2 border-2 border-primary-200 text-primary-700 hover:border-primary-400 hover:bg-primary-50 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all;
 }
 
+/* عنصر داخل الشريط الأفقي:
+   جوال = كرتان، تابلت = أربعة، ديسكتوب = ستة (مع مراعاة الفواصل) */
+.scroll-card {
+  @apply snap-start shrink-0;
+  width: calc((100% - 1rem) / 2);
+}
+@media (min-width: 768px) {
+  .scroll-card {
+    width: calc((100% - 3rem) / 4);
+  }
+}
+@media (min-width: 1024px) {
+  .scroll-card {
+    width: calc((100% - 5rem) / 6);
+  }
+}
+
+/* إخفاء شريط التمرير داخل الشرائح الأفقية */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* شريط تمرير أنيق */
 ::-webkit-scrollbar {
   width: 10px;

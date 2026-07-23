@@ -1,3 +1,5 @@
+import HorizontalScroller from './HorizontalScroller';
+
 type Img = {
   id: string;
   title: string;
@@ -20,27 +22,33 @@ export default function GallerySection({ images }: { images: Img[] }) {
             <p>سيتم إضافة الصور التثقيفية قريباً</p>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <HorizontalScroller>
             {images.map((img) => (
-              <div key={img.id} className="card overflow-hidden group">
+              <div key={img.id} className="card overflow-hidden group scroll-card flex flex-col">
                 <div className="overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img.image_url}
                     alt={img.title}
-                    className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-32 lg:h-28 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-primary-900 mb-1.5">{img.title}</h3>
-                  {img.description && <p className="text-sm text-slate-500 mb-4 leading-relaxed">{img.description}</p>}
-                  <a href={img.download_url} download className="btn-primary text-xs">
-                    ⬇ تحميل الصورة
+                <div className="p-3 flex flex-col flex-1">
+                  <h3 className="font-bold text-primary-900 text-sm leading-snug line-clamp-2">{img.title}</h3>
+                  {img.description && (
+                    <p className="text-xs text-slate-500 leading-relaxed mt-1.5 line-clamp-2">{img.description}</p>
+                  )}
+                  <a
+                    href={img.download_url}
+                    download
+                    className="btn-primary text-[11px] px-3 py-2 mt-3 justify-center"
+                  >
+                    ⬇ تحميل
                   </a>
                 </div>
               </div>
             ))}
-          </div>
+          </HorizontalScroller>
         )}
       </div>
     </section>

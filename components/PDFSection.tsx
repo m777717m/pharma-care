@@ -1,3 +1,5 @@
+import HorizontalScroller from './HorizontalScroller';
+
 type PdfDoc = {
   id: string;
   title: string;
@@ -18,22 +20,27 @@ export default function PDFSection({ docs }: { docs: PdfDoc[] }) {
           <p>سيتم إضافة الملفات قريباً</p>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <HorizontalScroller>
           {docs.map((d) => (
-            <div key={d.id} className="card p-6 flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center font-bold text-sm shadow-soft shrink-0">
-                  PDF
-                </span>
-                <h3 className="font-bold text-primary-900 leading-snug">{d.title}</h3>
-              </div>
-              {d.description && <p className="text-sm text-slate-500 leading-relaxed">{d.description}</p>}
-              <a href={d.file_url} target="_blank" rel="noopener noreferrer" className="btn-outline mt-auto text-xs justify-center">
-                فتح / تحميل الملف
+            <div key={d.id} className="card p-4 flex flex-col gap-2.5 scroll-card">
+              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center font-bold text-[11px] shadow-soft shrink-0">
+                PDF
+              </span>
+              <h3 className="font-bold text-primary-900 text-sm leading-snug line-clamp-2">{d.title}</h3>
+              {d.description && (
+                <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{d.description}</p>
+              )}
+              <a
+                href={d.file_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline text-[11px] px-3 py-2 mt-auto justify-center"
+              >
+                فتح / تحميل
               </a>
             </div>
           ))}
-        </div>
+        </HorizontalScroller>
       )}
     </section>
   );
