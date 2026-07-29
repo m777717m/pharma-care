@@ -2,88 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  @apply bg-slate-50 text-ink font-arabic antialiased;
+  @apply bg-white text-ink font-body antialiased;
+}
+
+/* ——— نظام الطباعة ——— */
+.font-display { font-family: var(--font-display), sans-serif; }
+
+/* شارة القسم على هيئة وسم صيدلاني (Rx) — عنصر مميّز يعكس الموضوع */
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-widest text-primary-600 uppercase mb-4;
+}
+.eyebrow::before {
+  content: '';
+  @apply inline-block w-6 h-px bg-primary-400;
 }
 
 .section-title {
-  @apply text-2xl md:text-3xl font-bold text-primary-900 mb-2;
+  @apply font-display text-2xl md:text-4xl font-extrabold text-primary-950 mb-3 tracking-tight;
 }
-
 .section-subtitle {
-  @apply text-primary-600 mb-10;
+  @apply text-primary-700/70 mb-10 max-w-xl leading-relaxed;
 }
 
-.section-badge {
-  @apply inline-block text-xs font-bold tracking-wide text-primary-600 bg-primary-100 rounded-full px-4 py-1.5 mb-4;
-}
-
+/* ——— البطاقات ——— */
 .card {
-  @apply bg-white rounded-2xl shadow-soft border border-primary-100/60 hover:shadow-lift hover:-translate-y-0.5 transition-all duration-300;
+  @apply bg-white rounded-2xl shadow-soft border border-primary-100 transition-all duration-300;
+}
+.card-hover {
+  @apply hover:shadow-lift hover:-translate-y-1;
 }
 
+/* ——— الأزرار ——— */
 .btn-primary {
-  @apply inline-flex items-center gap-2 bg-gradient-to-l from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-soft transition-all;
+  @apply inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-soft transition-all active:scale-[0.98];
 }
-
 .btn-outline {
-  @apply inline-flex items-center gap-2 border-2 border-primary-200 text-primary-700 hover:border-primary-400 hover:bg-primary-50 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all;
+  @apply inline-flex items-center justify-center gap-2 border-2 border-primary-200 text-primary-700 hover:border-primary-400 hover:bg-primary-50 px-5 py-2.5 rounded-xl text-sm font-bold transition-all;
 }
 
-/* عنصر داخل الشريط الأفقي:
-   جوال = كرتان، تابلت = أربعة، ديسكتوب = ستة (مع مراعاة الفواصل) */
-.scroll-card {
-  @apply snap-start shrink-0;
-  width: calc((100% - 1rem) / 2);
-}
-@media (min-width: 768px) {
-  .scroll-card {
-    width: calc((100% - 3rem) / 4);
-  }
-}
-@media (min-width: 1024px) {
-  .scroll-card {
-    width: calc((100% - 5rem) / 6);
-  }
-}
-
-/* إخفاء شريط التمرير داخل الشرائح الأفقية */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* عناصر لوحة التحكم */
+/* ——— لوحة التحكم ——— */
 .admin-title {
-  @apply text-xl sm:text-2xl font-bold text-primary-900 mb-6 flex items-center gap-2.5;
+  @apply font-display text-xl sm:text-2xl font-extrabold text-primary-950 mb-6 flex items-center gap-2.5;
 }
-
 .admin-input {
-  @apply w-full rounded-xl border-2 border-primary-100 bg-slate-50/50 px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400 focus:bg-white transition-colors;
+  @apply w-full rounded-xl border-2 border-primary-100 bg-primary-50/30 px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400 focus:bg-white transition-colors;
 }
-
 .admin-label {
   @apply block text-sm font-bold text-primary-900 mb-1.5;
 }
 
-/* شريط تمرير أنيق */
-::-webkit-scrollbar {
-  width: 10px;
+/* ——— شرائح التمرير الأفقي ——— */
+.scroll-card {
+  @apply snap-start shrink-0;
+  width: calc((100% - 1rem) / 2);
 }
-::-webkit-scrollbar-track {
-  background: #f0f9ff;
-}
-::-webkit-scrollbar-thumb {
-  background: #b9e6f9;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #7dd2f4;
+@media (min-width: 768px) { .scroll-card { width: calc((100% - 3rem) / 4); } }
+@media (min-width: 1024px) { .scroll-card { width: calc((100% - 5rem) / 6); } }
+
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* شريط تمرير الصفحة */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #eaf6fb; }
+::-webkit-scrollbar-thumb { background: #a9daed; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #72c1e0; }
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

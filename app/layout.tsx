@@ -1,23 +1,31 @@
 import type { Metadata } from 'next';
-import { Tajawal } from 'next/font/google';
+import { Cairo, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 
-const tajawal = Tajawal({
-  subsets: ['arabic'],
-  weight: ['300', '400', '500', '700', '900'],
-  variable: '--font-tajawal',
+// خط العناوين: Cairo — هندسي، معماري، يمنح طابعاً رسمياً موثوقاً
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-display',
+});
+
+// خط النص: IBM Plex Sans Arabic — مصمم للواجهات والبيانات، عالي الوضوح
+const plex = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
 });
 
 export const metadata: Metadata = {
   title: 'الرعاية الصيدلانية | تجمع الجوف الصحي',
   description:
-    'قسم الرعاية الصيدلانية بتجمع الجوف الصحي - محتوى تعليمي وتثقيفي موثوق حول الاستخدام الآمن للأدوية وخدمات صيدلانية متكاملة',
+    'قسم الرعاية الصيدلانية بتجمع الجوف الصحي — مرجع تعليمي وتثقيفي للممارسين الصحيين حول الاستخدام الأمثل والآمن للأدوية.',
   icons: { icon: '/logo.png' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={tajawal.variable}>
+    <html lang="ar" dir="rtl" className={`${cairo.variable} ${plex.variable}`}>
       <body>{children}</body>
     </html>
   );

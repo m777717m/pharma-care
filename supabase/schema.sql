@@ -185,3 +185,10 @@ create policy "super_admin manage profiles" on public.admin_profiles for all
 -- insert into public.admin_profiles (id, full_name, role, can_manage_admins)
 -- values ('USER-UUID-HERE', 'اسم المالك', 'super_admin', true);
 -- ============================================================
+
+-- ============================================================
+-- إضافة (تحديث): السماح للمشرفين بحذف رسائل التواصل
+-- إذا كانت قاعدة بياناتك منشأة مسبقاً، نفّذ هذا الجزء فقط في SQL Editor
+-- ============================================================
+create policy "admins delete messages" on public.contact_messages for delete
+  using (public.is_admin());
