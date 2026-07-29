@@ -60,6 +60,19 @@ body {
   display: none;
 }
 
+/* عناصر لوحة التحكم */
+.admin-title {
+  @apply text-xl sm:text-2xl font-bold text-primary-900 mb-6 flex items-center gap-2.5;
+}
+
+.admin-input {
+  @apply w-full rounded-xl border-2 border-primary-100 bg-slate-50/50 px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400 focus:bg-white transition-colors;
+}
+
+.admin-label {
+  @apply block text-sm font-bold text-primary-900 mb-1.5;
+}
+
 /* شريط تمرير أنيق */
 ::-webkit-scrollbar {
   width: 10px;

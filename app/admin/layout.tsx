@@ -7,9 +7,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     data: { user },
   } = await supabase.auth.getUser();
 
-  // صفحة تسجيل الدخول: لا يوجد مستخدم بعد، اعرض المحتوى بدون الشريط الجانبي
   if (!user) {
-    return <div className="min-h-screen bg-primary-50">{children}</div>;
+    return <div className="min-h-screen bg-slate-50">{children}</div>;
   }
 
   const { data: profile } = await supabase
@@ -19,12 +18,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     .single();
 
   return (
-    <div className="min-h-screen flex bg-primary-50">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
       <AdminSidebar
         adminName={profile?.full_name ?? user.email ?? ''}
         isSuperAdmin={profile?.role === 'super_admin'}
       />
-      <main className="flex-1 p-6 md:p-10">{children}</main>
+      <main className="flex-1 p-4 sm:p-6 lg:p-10 min-w-0">{children}</main>
     </div>
   );
 }
